@@ -8,15 +8,13 @@ import { defineConfig } from '@adonisjs/cors'
  */
 const corsConfig = defineConfig({
   enabled: true,
-  origin: [
-      'http://localhost:5173', // Vite React
-    'http://127.0.0.1:5173',
-  ],
+  origin: ['http://localhost:5174','http://localhost:5173'],
   methods: ['GET', 'HEAD', 'POST', 'PUT', 'DELETE'],
   headers: true,
   exposeHeaders: [],
   credentials: true,
-  maxAge: 90,
+  maxAge: 90
+
 })
 
 export default corsConfig

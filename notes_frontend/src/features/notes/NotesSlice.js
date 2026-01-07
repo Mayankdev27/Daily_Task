@@ -1,7 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { fetchNotesapi, addNoteapi, bulkapi } from "./NotesApi";
 
-/* ---------- THUNKS ---------- */
 
 export const fetchNotes = createAsyncThunk(
   "notes/fetch",
@@ -9,6 +8,7 @@ export const fetchNotes = createAsyncThunk(
     const res = await fetchNotesapi();
     return res.data;
   }
+  
 );
 
 export const addNotes = createAsyncThunk(
