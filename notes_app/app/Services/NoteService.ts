@@ -12,4 +12,21 @@ export default class NoteService {
   async bulkCreate(data: any[]) {
     return await Note.createMany(data)
   }
+
+
+  async deleteById(id: number) {
+    const note = await Note.find(id)
+
+    if (!note) {
+      return null
+    }
+
+    await note.delete()
+    return note
+  }
+
+
+  async deleteAll() {
+    return await Note.query().delete()
+  }
 }

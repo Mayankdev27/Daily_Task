@@ -1,5 +1,6 @@
-import BaseSeeder from '@adonisjs/lucid/seeders'
+
 import Note from '#models/note'
+import { BaseSeeder } from '@adonisjs/lucid/seeders'
 
 export default class NoteSeeder extends BaseSeeder {
   async run() {

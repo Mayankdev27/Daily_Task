@@ -18,6 +18,10 @@ export default await Env.create(new URL('../', import.meta.url), {
   HOST: Env.schema.string({ format: 'host' }),
   LOG_LEVEL: Env.schema.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']),
 
+    FIREBASE_PROJECT_ID: Env.schema.string(),
+  FIREBASE_PRIVATE_KEY: Env.schema.string(),
+  FIREBASE_CLIENT_EMAIL: Env.schema.string(),
+
   /*
   |----------------------------------------------------------
   | Variables for configuring database connection

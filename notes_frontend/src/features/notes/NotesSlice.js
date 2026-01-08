@@ -1,5 +1,7 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { fetchNotesapi, addNoteapi, bulkapi } from "./NotesApi";
+import axios from "axios";
+
 
 
 export const fetchNotes = createAsyncThunk(
@@ -27,7 +29,24 @@ export const bulkAddNotes = createAsyncThunk(
   }
 );
 
-/* ---------- SLICE ---------- */
+export const deleteNote = createAsyncThunk(
+  "Notes/delete",
+  async(id)=>{
+   await axios.delete(`http://localhost:3333/notes/${id}`)
+    return id;
+  
+  }
+)
+
+export const deleteAllNotes = createAsyncThunk(
+  "notes/deleteAll",
+  async () => {
+    await axios.delete("http://localhost:3333/notes");
+    return true;
+  }
+);
+
+
 
 const notesSlice = createSlice({
   name: "notes",
@@ -50,7 +69,14 @@ const notesSlice = createSlice({
       })
       .addCase(bulkAddNotes.fulfilled, (state, action) => {
         state.list.push(...action.payload);
+      }).addCase(deleteNote.fulfilled,(state,action)=>{
+        state.list = state.list.filter(
+          (note)=>note.id!==action.payload
+        )
+      }).addCase(deleteAllNotes.fulfilled, (state) => {
+        state.list = [];
       });
+      
   },
 });
 

@@ -8,7 +8,6 @@ export default class Note extends BaseModel {
   @column()
   declare title:string
 
-
   @column()
   declare content:string
   

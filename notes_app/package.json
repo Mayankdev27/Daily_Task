@@ -58,6 +58,8 @@
     "@vinejs/vine": "^3.0.1",
     "excel4node": "^1.8.2",
     "exceljs": "^4.4.0",
+    "firebase": "^12.7.0",
+    "firebase-admin": "^13.6.0",
     "fs-extra": "^11.3.3",
     "google-auth-library": "^10.5.0",
     "googleapis": "^169.0.0",
