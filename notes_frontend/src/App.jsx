@@ -30,8 +30,7 @@ function App() {
             vapidKey: "BDDUnYA62x7DRtfh73HZGMNAbMn-t_oIjGhzPe0fSg4Q6Tb4K4le34gg8-VvIvskpqUq1W-s2puwRERL24zaTJI"
           });
           console.log("FCM Token:", token);
-          
-          // Save token to backend
+        
           await axios.post("http://localhost:3333/save-token", { token });
         } catch (error) {
           console.error("Error getting FCM token:", error);
@@ -40,8 +39,6 @@ function App() {
         console.log("Notification permission denied");
       }
     });
-
-    // Listen for foreground messages
     onMessage(messaging, (payload) => {
       console.log("Message received:", payload);
 
