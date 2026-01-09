@@ -23,6 +23,4 @@ yarn-error.log
 
 # Platform specific
 .DS_Store
-
-
-config/firebase-key.json
+notes_app/config/firebase-key.json
