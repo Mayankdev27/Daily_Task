@@ -1,11 +1,3 @@
-/*
-|--------------------------------------------------------------------------
-| Routes file
-|--------------------------------------------------------------------------
-|
-| The routes file is used for defining the HTTP routes.
-|
-*/
 
 import ExcelsController from '#controllers/excels_controller'
 import FcmController from '#controllers/fcms_controller'
@@ -20,14 +12,9 @@ router.get('/',({response}:HttpContext)=>{
     message:"Hello World"
   })
 })
-// start/routes.ts
-router.get('/uploads/*', ({ request, response }) => {
-  // "*" ek array deta hai, humein usse string banana hai
-  const filePathArray = request.param('*')
-  
-  // Array ko join karke path string banayein
-  const filePath = filePathArray.join('/') 
 
+router.get('/uploads/*', async ({ request, response }) => {
+  const filePath = request.url().replace('/uploads/', '')
   return response.download(app.makePath('uploads', filePath))
 })
 router.post('/uploads',[UploadsController,'store'])

@@ -12,5 +12,12 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const messaging = getMessaging(app);
+ const vapidKey = "BDDUnYA62x7DRtfh73HZGMNAbMn-t_oIjGhzPe0fSg4Q6Tb4K4le34gg8-VvIvskpqUq1W-s2puwRERL24zaTJI";
 
 export { messaging, getToken, onMessage };
+
+
+
+
+
+"BDDUnYA62x7DRtfh73HZGMNAbMn-t_oIjGhzPe0fSg4Q6Tb4K4le34gg8-VvIvskpqUq1W-s2puwRERL24zaTJI"

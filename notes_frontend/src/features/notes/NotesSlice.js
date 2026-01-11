@@ -15,12 +15,26 @@ export const fetchNotes = createAsyncThunk(
 
 export const addNotes = createAsyncThunk(
   "notes/add",
-  async (data) => {
+  async (data, { getState }) => {
     const res = await addNoteapi(data);
+    
+    // Check milestone on frontend too
+    const currentTotal = getState().notes.list.length + 1;
+    const milestones = [1, 5, 10, 25, 50, 100];
+    
+    if (milestones.includes(currentTotal)) {
+      // Show browser notification
+      if (Notification.permission === "granted") {
+        new Notification("🎉 Milestone Reached!", {
+          body: `You've created ${currentTotal} notes!`,
+          icon: "/icon.png"
+        });
+      }
+    }
+    
     return res.data.note;
   }
 );
-
 export const bulkAddNotes = createAsyncThunk(
   "notes/bulk",
   async (data) => {

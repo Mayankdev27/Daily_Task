@@ -12,6 +12,7 @@ firebase.initializeApp({
 
 const messaging = firebase.messaging();
 
+// ✅ Sirf background mein hi notification dikhaao
 messaging.onBackgroundMessage((payload) => {
   console.log('[SW] Background Message received:', payload);
   
@@ -19,7 +20,8 @@ messaging.onBackgroundMessage((payload) => {
   const notificationOptions = {
     body: payload.notification?.body || 'New notification',
     icon: '/icon.png',
-    tag: 'note-notification',
+    badge: '/icon.png',
+    tag: 'note-notification', // ✅ Same notification replace karega
   };
 
   self.registration.showNotification(notificationTitle, notificationOptions);
